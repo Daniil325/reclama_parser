@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ads": {
+      "command": "/absolute/path/to/reclama_parser/.venv/bin/python",
+      "args": [
+        "-B",
+        "/absolute/path/to/reclama_parser/ads_mcp.py"
+      ]
+    }
+  }
+}

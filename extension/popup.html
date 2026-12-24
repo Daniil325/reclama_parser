@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Мониторинг рекламы</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; width: 384px; padding: 18px; color: #142e31; font: 13px/1.35 system-ui; }
+  h1 { font-size: 19px; margin: 0 0 12px; }
+  label { display: block; font-weight: 550; margin: 8px 0 4px; }
+  input, textarea, button { font: inherit; accent-color: #006963; }
+  textarea, input[type=number] { width: 100%; padding: 6px 8px; border: 1px solid #afc1bf; border-radius: 6px; }
+  textarea { display: block; resize: vertical; }
+  button { border: none; background: #006963; color: white; padding: 9px 13px; border-radius: 7px; cursor: pointer; }
+  #run { color: #006963; background: #e3f4ef; }
+  #buttons, .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .row > div { flex: 1; }
+  #minutes { width: 74px; }
+  #last { background: #f0f5f5; padding: 9px; border-radius: 6px; }
+  #message { color: #855225; overflow-wrap: anywhere; }
+  details, #buttons, #message { margin: 10px 0; }
+  small, summary { color: #53636b; }
+  summary { cursor: pointer; }
+</style>
+<h1>Мониторинг рекламы</h1>
+<div id="last" role="status"></div>
+<form id="settings">
+  <div class="row">
+    <div><label for="domains">Домены компании</label><textarea id="domains" rows="2" placeholder="example.ru"></textarea></div>
+    <div><label for="names">Рекламодатели</label><textarea id="names" rows="2" placeholder="ООО Пример"></textarea></div>
+  </div>
+  <small>Достаточно одного совпадения. Каждое значение с новой строки.</small>
+  <label><input id="viewed" type="checkbox"> При просмотре сайтов</label>
+  <div class="row">
+    <label><input id="scheduled" type="checkbox"> Обходить по расписанию</label>
+    <label><input id="minutes" type="number" min="1" max="10080" required> мин</label>
+  </div>
+  <label><input id="capture" type="checkbox"> Снимать рекламные карточки при обходе</label>
+  <label><input id="captureViewed" type="checkbox"> Снимать видимую рекламу при просмотре сайтов из списка</label>
+  <label for="sites">Страницы для обхода</label>
+  <textarea id="sites" rows="3" placeholder="https://example.org/"></textarea>
+  <details>
+    <summary>Исключить сайты из обоих режимов</summary>
+    <textarea id="excluded" rows="2" placeholder="example.org"></textarea>
+  </details>
+  <div id="buttons">
+    <button type="submit">Сохранить</button>
+    <button type="button" id="run">Обойти сейчас</button>
+  </div>
+</form>
+<div id="message" role="alert"></div>
+<small>Поиск в разметке страницы и Shadow DOM. Архив остаётся на этом компьютере.</small>
+<script src="rules.js"></script>
+<script src="popup.js"></script>
+</html>

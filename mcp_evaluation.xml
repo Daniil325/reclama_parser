@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Run against an empty temporary ADS_ARCHIVE populated only by tests.test_mcp.fixture.
+     Use ads_list_reviews(state="all", limit=1) and ads_get_review for each page. -->
+<evaluation>
+  <qa_pair>
+    <question>Сколько наблюдений всех форматов и источников пришлось на news.test? Сложите observations по разным заданиям.</question>
+    <answer>4</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Какая площадка собрала больше наблюдений именно при просмотре, если объединить все размеры? Ответьте именем хоста или «поровну».</question>
+    <answer>поровну</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Найдите ширину в CSS-пикселях, которая встречается и в фоновом обходе, и при просмотре.</question>
+    <answer>300</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Сколько уникальных файлов потребуется для проверки всех разных площадок и размеров, если объединять файлы по sha256?</question>
+    <answer>1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Насколько максимальная ширина изображения при просмотре больше минимальной на той же площадке? Ответьте в пикселях.</question>
+    <answer>160</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Сколько заданий окажется в очереди после исключения всех форматов, которые встретились только один раз?</question>
+    <answer>2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>На каком хосте у одного и того же изображения есть две различные ширины при просмотре?</question>
+    <answer>news.test</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Какую ширину имеет вариант с наибольшим количеством наблюдений среди всех заданий?</question>
+    <answer>240</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Сколько всего наблюдений соответствует изображениям с отношением ширины к высоте менее 2,5?</question>
+    <answer>4</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Вычислите средневзвешенную ширину изображения при обычном просмотре. Используйте observations в качестве веса и округлите до целого пикселя.</question>
+    <answer>243</answer>
+  </qa_pair>
+</evaluation>

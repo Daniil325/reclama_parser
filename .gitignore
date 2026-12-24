@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/.uv-cache/
+.DS_Store
+/.env
+/.env.*
+/.mcp.json
+/mcp.json
+/opencode.local.json
+/opencode.local.jsonc
+
+# Local ad captures, model output and databases
+/archive/
+/references/
+/output/
+/banners*.json
+/image_analysis.json
+*.sqlite3
+*.sqlite3-*
+*.mhtml

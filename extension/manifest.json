@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyzyvTnZEpWbObldz1Z4qbOUnHoRXziZJndvJ8p6tPg9MkzyY7k4d2SWUT8tirgkna5e7eq+p05agv2zRHUBMegF2Z8tF+KprrSsmkuOr2oMqfW57ML+/HqJX3BdhnSNhgoo9VZZE8PYakyWKcPofZzrW/Q4chwZ7ccEyImTZd+npTMYma61leRjM57cC4C/xyytPaGQZeRnanNUvi9sn71Aj7hAhidYR4wkFKJ+6Mbde4dFA8Oev2rNzAiT9IZX6JQS+DXGLcLDOcWd0AflCZ+uT0pXCiDq6BUpitZUgR5gN5BkK0FdpnV1hnyZZ5/k/oqrVJk76a9p9rG2fuUAOAQIDAQAB",
+  "name": "Мониторинг рекламы",
+  "description": "Ищет объявления компании на сайтах и сохраняет баннеры на этом Mac.",
+  "version": "1.5.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["nativeMessaging", "storage", "alarms", "debugger"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "Мониторинг рекламы", "default_popup": "popup.html"},
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["rules.js", "ads.js", "capture.js", "collect.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "incognito": "not_allowed"
+}

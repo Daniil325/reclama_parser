@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "ad-reviewer",
+  "mcp": {
+    "servers": {
+      "ads": {
+        "type": "local",
+        "command": [
+          "./.venv/bin/python",
+          "-B",
+          "ads_mcp.py"
+        ],
+        "cwd": "."
+      }
+    }
+  }
+}
